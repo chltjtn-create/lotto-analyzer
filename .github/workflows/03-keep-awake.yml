@@ -26,7 +26,7 @@ concurrency:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: 저장소 가져오기
@@ -53,6 +53,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: keep-awake-failure-${{ github.run_number }}
-          path: keep_awake_failure.png
+          path: keep_awake_failure_*.png
           retention-days: 7
           if-no-files-found: ignore
